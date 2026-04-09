@@ -1,0 +1,15 @@
+{
+  "name": "aps-prog-root",
+  "version": "1.0.0",
+  "description": "Root package for Student Placement Platform",
+  "scripts": {
+    "dev": "npm run install-all && npm run dev:all",
+    "dev:all": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && node server.js",
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,159 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --obsidian: #030305;
+  --indigo-primary: #6366f1;
+  --indigo-secondary: #818cf8;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--obsidian);
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: #e2e8f0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-clash {
+  font-family: 'Clash Display', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Premium Glassmorphism Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Floating effect with pseudo-border */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), transparent, rgba(168, 85, 247, 0.1));
+  padding: 1px;
+  border-radius: inherit;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Growth Tile Pulse */
+.growth-tile {
+  transition: all 0.3s ease;
+}
+
+.growth-tile:hover {
+  animation: tile-pulse 2s infinite ease-in-out;
+}
+
+@keyframes tile-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2); }
+  50% { transform: scale(1.02); box-shadow: 0 0 30px 10px rgba(99, 102, 241, 0.1); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+/* Split-screen Login Layout Utilities */
+.login-visual-container {
+  mask-image: linear-gradient(to right, black 80%, transparent);
+}
+
+/* Inputs Overhaul */
+.premium-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--indigo-primary);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+  outline: none;
+}
+
+/* Leaderboard Ranking Accents */
+.rank-1 { border-color: rgba(251, 191, 36, 0.4) !important; box-shadow: 0 0 20px rgba(251, 191, 36, 0.1); }
+.rank-2 { border-color: rgba(148, 163, 184, 0.4) !important; box-shadow: 0 0 20px rgba(148, 163, 184, 0.1); }
+.rank-3 { border-color: rgba(180, 83, 9, 0.4) !important; box-shadow: 0 0 20px rgba(180, 83, 9, 0.1); }
+
+/* Custom Scrollbar in Indigo */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Specific glows */
+.glow-indigo { box-shadow: 0 0 30px rgba(99, 102, 241, 0.4); }
+.glow-purple { box-shadow: 0 0 35px rgba(168, 85, 247, 0.3); }
+
+/* Layout Utilities */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.vertical-center { display: flex; align-items: center; }
+
+/* Custom Padding */
+.briefing-padding { padding-left: 3rem; padding-right: 3.5rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+
+/* Animation for arena load */
+@keyframes arena-reveal {
+  from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.animate-arena {
+  animation: arena-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar Overhaul for Premium feel */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.15);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.3);
+}
